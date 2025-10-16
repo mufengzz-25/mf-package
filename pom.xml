@@ -12,6 +12,8 @@
         <module>mf-yida-datasync</module>
         <module>admin</module>
         <module>mf-doc</module>
+        <module>mf-ding-gen-springboot2</module>
+        <module>mf-generator-springboot2</module>
     </modules>
 
     <properties>

@@ -1,0 +1,1 @@
+import{d as r,u as n,C as c,c as u,e as p}from"./index-CV6ZgDxs.js";const l=r({__name:"index",setup(_){const e=n(),t=c(),{params:o,query:s}=e,{path:a}=o;return t.replace({path:"/"+a,query:s}),(m,d)=>(p(),u("div"))}});export{l as default};

@@ -106,9 +106,51 @@ public class YidaUtil implements ApplicationContextAware {
     }
 
 
+
+    public static String getJavaTypeName(String componentType){
+        // 如果传入为空，直接返回
+        if (componentType == null || componentType.isEmpty()) {
+            return componentType;
+        }
+        
+        // 判断是否属于 BaseStringValueField (只有 String value 属性)
+        if ("CC_ChineseIdField".equals(componentType) ||
+            "TextField".equals(componentType) ||
+            "DigitalSignatureField".equals(componentType) ||
+            "TextareaField".equals(componentType) ||
+            "EditorField".equals(componentType) ||
+            "RateField".equals(componentType) ||
+            "CC_PhoneNumberField".equals(componentType) ||
+            "NumberField".equals(componentType) ||
+            "SerialNumberField".equals(componentType)) {
+            return "BaseStringValueField";
+        }
+        
+        // 判断是否属于 BaseListStringValueField (只有 List<String> value 属性)
+        if ("CheckboxField".equals(componentType) ||
+            "MultiSelectField".equals(componentType)) {
+            return "BaseListStringValueField";
+        }
+        
+        // 判断是否属于 BaseTextValueField (有 text 和 value 属性)
+        if ("RadioField".equals(componentType) ||
+            "SelectField".equals(componentType)) {
+            return "BaseTextValueField";
+        }
+        
+        // 判断是否属于 BaseFileField (文件相关的6个属性)
+        if ("AttachmentField".equals(componentType) ||
+            "ImageField".equals(componentType)) {
+            return "BaseFileField";
+        }
+        
+        // 默认返回原类名
+        return componentType;
+    }
     @Override
     public void setApplicationContext(ApplicationContext applicationContext) throws BeansException {
         dingAccessTokenService=  applicationContext.getBean(DingAccessTokenService.class);
         clientService=  applicationContext.getBean(DingClientService.class);
     }
+
 }
