@@ -10,12 +10,28 @@
     <packaging>pom</packaging>
     <modules>
         <module>mf-yida-datasync</module>
+        <module>admin</module>
+        <module>mf-doc</module>
     </modules>
 
     <properties>
+        <spring-boot.version>2.7.18</spring-boot.version>
+        <java.version>1.8</java.version>
         <maven.compiler.source>8</maven.compiler.source>
         <maven.compiler.target>8</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
+    <dependencyManagement>
+        <!-- SpringBoot的依赖配置-->
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring-boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
 </project>

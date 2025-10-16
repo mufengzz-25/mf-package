@@ -6,10 +6,10 @@ public class YidaUtil {
     /**
      * 钉钉数据标准请求体
      *
-     * @param appToken
-     * @param systemToken
-     * @param formId
-     * @return
+     * @param appToken 应用标识
+     * @param systemToken 系统标识
+     * @param formId 表单ID
+     * @return 钉钉表单数据查询请求对象
      */
     private SearchFormDatasRequest dingStandardRequest(String appToken, String systemToken, String formId) {
         SearchFormDatasRequest searchFormDatasRequest = new SearchFormDatasRequest();
