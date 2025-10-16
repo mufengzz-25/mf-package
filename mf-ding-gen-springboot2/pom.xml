@@ -4,11 +4,11 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>top.mf</groupId>
+    <groupId>io.github.mufengzz-25</groupId>
     <artifactId>mf-ding-gen-springboot2</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
-    <name>mf-ding-gen-java8</name>
+    <name>mf-ding-gen-springboot2</name>
     <description>钉钉表单代码生成器</description>
     <url>https://github.com/yourusername/gen-package</url>
     
@@ -122,11 +122,11 @@
             <artifactId>poi-ooxml</artifactId>
             <version>4.1.2</version>
         </dependency>
-        <!-- Maven 坐标 -->
+
         <dependency>
-            <groupId>com.h2database</groupId>
-            <artifactId>h2</artifactId>
-<!--            <version>2.3.232</version>-->
+            <groupId>io.github.mufengzz-25</groupId>
+            <artifactId>mf-yida-datasync</artifactId>
+            <version>1.0.0</version>
         </dependency>
     </dependencies>
     

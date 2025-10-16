@@ -14,6 +14,7 @@ import com.aliyun.teautil.models.RuntimeOptions;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.incrementer.IdentifierGenerator;
 import com.google.gson.internal.LinkedTreeMap;
+import io.github.mufengzz.yida.util.YidaUtil;
 import lombok.SneakyThrows;
 import org.apache.logging.log4j.util.Strings;
 import org.apache.velocity.VelocityContext;
@@ -133,6 +134,7 @@ public class DingTemplateExcelServiceImpl implements DingTemplateExcelService {
     private VelocityContext getContext(List<MfDingColumn> mfDingColumns,
                                        Map<String, GetFieldDefByUuidResponseBody.GetFieldDefByUuidResponseBodyResult> resMap,
                                        String className, String tableName) {
+
         List<Map<String, Object>> columns = new ArrayList<>();
         for (MfDingColumn mfDingColumn : mfDingColumns) {
             HashMap<String, Object> columnMap = new HashMap<>();
