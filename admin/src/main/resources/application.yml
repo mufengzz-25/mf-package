@@ -1,2 +1,12 @@
 server:
   port: 9095
+
+mf:
+  yidasync:
+    app-key: dingywok5zun4gjdzl2e
+    app-secret: Fwhw_DmhI1SjOe8W8wuHh8Aiwt5fxmDrYvWvioCgAcHJY1l8-jPD0G9uPpJybVvA
+  net-proxy:
+    host: 10.228.0.116
+    port: 8080
+    username: jin.gu
+    password: Yyyswallow552*

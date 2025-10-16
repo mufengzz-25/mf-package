@@ -16,9 +16,9 @@ public class DefaultDingClientServiceImpl  implements DingClientService {
         com.aliyun.teaopenapi.models.Config config = new com.aliyun.teaopenapi.models.Config();
         config.protocol = "https";
         config.regionId = "central";
-        if (netProxyService.getHttpsNetProxy()!=null){
-            config.setHttpsProxy(netProxyService.getHttpsNetProxy());
-        }
+//        if (netProxyService.getHttpsNetProxy()!=null){
+//            config.setHttpsProxy(netProxyService.getHttpsNetProxy());
+//        }
         Client client = null;
         try {
             client = new Client(config);

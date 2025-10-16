@@ -2,9 +2,11 @@ package io.github.mufengzz.yida.properties;
 
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.stereotype.Component;
 
-@ConfigurationProperties("mf.yidasync")
+@ConfigurationProperties("mf.net-proxy")
 @Data
+@Component
 public class NetProxyProperties {
 
     /**
