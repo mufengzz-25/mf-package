@@ -44,12 +44,13 @@ public class JacksonConfig {
         return javaTimeModule;
     }
 
-    @Bean
-    public Jackson2ObjectMapperBuilderCustomizer customizer() {
-        return builder -> {
-            builder.timeZone(TimeZone.getDefault());
-            log.info("初始化 jackson 配置");
-        };
-    }
+//    @Bean
+//    public Jackson2ObjectMapperBuilderCustomizer customizer() {
+//        return builder -> {
+//            builder.simpleDateFormat("yyyy-MM-dd HH:mm:ss");
+//            builder.timeZone(TimeZone.getDefault().getID());
+//            log.info("初始化 jackson 配置");
+//        };
+//    }
 
 }
