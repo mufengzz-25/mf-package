@@ -14,6 +14,8 @@ import com.aliyun.teautil.models.RuntimeOptions;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.incrementer.IdentifierGenerator;
 import com.google.gson.internal.LinkedTreeMap;
+import io.github.mufengzz.yida.service.DingAccessTokenService;
+import io.github.mufengzz.yida.service.DingClientService;
 import io.github.mufengzz.yida.util.YidaUtil;
 import lombok.SneakyThrows;
 import org.apache.logging.log4j.util.Strings;
@@ -42,17 +44,16 @@ import java.util.zip.ZipOutputStream;
 
 @Service
 public class DingTemplateExcelServiceImpl implements DingTemplateExcelService {
-    //    static String accessToken="c394e0dbc1b03207ad9737f664e629bd";
-    static String appType = "APP_DXFW652XUZF2RL8T5LB4";
-    static String systemToken = "O6966WB1PTSV2I2FYLARDLXH9QPQ1ILH65NWKM4";
-    static String formUuid = "FORM-752B20F5FBE84DC4889A5FF2F1CE1A9527QU";
-    static String path = "./excel/BC316夹具调整.xlsx";
     @Resource
     MfDingTableMapper mfDingTableMapper;
     @Resource
     MfDingColumnMapper mfDingColumnMapper;
     @Resource
     IdentifierGenerator identifierGenerator;
+    @Resource
+    DingAccessTokenService dingAccessTokenService;
+    @Resource
+    DingClientService dingClientService;
 
     /**
      * s生成java类
@@ -66,10 +67,9 @@ public class DingTemplateExcelServiceImpl implements DingTemplateExcelService {
                         .eq(MfDingColumn::getTableId, tableId)
                         .eq(MfDingColumn::getHasSelect, true)
         );
-        Map<String, MfDingColumn> fieldIdMap = mfDingColumns.stream().collect(Collectors.toMap(d -> d.getComponentFieldId(), d -> d));
         Map<Long, MfDingColumn> columnIdMap = mfDingColumns.stream().collect(Collectors.toMap(d -> d.getId(), d -> d));
         Map<Long, List<MfDingColumn>> parentIdMap = mfDingColumns.stream().collect(Collectors.groupingBy(d -> d.getParentId()));
-        String accessToken = DingdingUtil.getAccessToken(mfDingTable.getAppKey(), mfDingTable.getAppSecret());
+        String accessToken = dingAccessTokenService.getDingAccessToken();
         GetFieldDefByUuidResponseBody formComponentInfo = getFormComponentInfo(accessToken, mfDingTable.getAppType(), mfDingTable.getSystemToken(), mfDingTable.getFormid());
         List<GetFieldDefByUuidResponseBody.GetFieldDefByUuidResponseBodyResult> result = formComponentInfo.getResult();
         ArrayList<GetFieldDefByUuidResponseBody.GetFieldDefByUuidResponseBodyResult> resList = new ArrayList<>();
@@ -151,7 +151,7 @@ public class DingTemplateExcelServiceImpl implements DingTemplateExcelService {
                 String javaFieldName = mfDingColumn.getJavaFieldName();
                 columnMap.put("javaType", StrUtil.format("List<{}>", StrUtil.upperFirst(javaFieldName)));
             } else {
-                columnMap.put("javaType", dingComponentNameToTableType(def.getComponentName()));
+                columnMap.put("javaType", YidaUtil.getJavaTypeName(def.getComponentName()));
             }
             Object props = def.getProps();
             if (props instanceof LinkedTreeMap) {
@@ -227,7 +227,7 @@ public class DingTemplateExcelServiceImpl implements DingTemplateExcelService {
      */
     public void headerExcelAndChildrenAndTableName(Long tableId) {
         MfDingTable mfDingTable = mfDingTableMapper.selectById(tableId);
-        String accessToken = DingdingUtil.getAccessToken(mfDingTable.getAppKey(), mfDingTable.getAppSecret());
+        String accessToken = dingAccessTokenService.getDingAccessToken();
         GetFieldDefByUuidResponseBody formComponentInfo = getFormComponentInfo(accessToken, mfDingTable.getAppType(), mfDingTable.getSystemToken(), mfDingTable.getFormid());
         List<GetFieldDefByUuidResponseBody.GetFieldDefByUuidResponseBodyResult> result = formComponentInfo.getResult();
         ArrayList<MfDingColumn> currentColumnList = new ArrayList<>();
