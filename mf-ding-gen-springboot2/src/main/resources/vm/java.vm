@@ -4,7 +4,7 @@ import com.zhijie.biz.fixture.util.model.DingBaseEntity;
 import com.zhijie.biz.fixture.util.model.DingFieldName;
 import com.zhijie.biz.fixture.util.model.DingPerson;
 import lombok.Data;
-
+import io.github.mufengzz.yida.entity.component.*;
 import java.util.Date;
 import java.util.List;
 /**

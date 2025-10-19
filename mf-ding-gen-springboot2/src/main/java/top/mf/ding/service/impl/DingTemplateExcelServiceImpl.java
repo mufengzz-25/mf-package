@@ -151,12 +151,22 @@ public class DingTemplateExcelServiceImpl implements DingTemplateExcelService {
                 String javaFieldName = mfDingColumn.getJavaFieldName();
                 columnMap.put("javaType", StrUtil.format("List<{}>", StrUtil.upperFirst(javaFieldName)));
             } else {
-                columnMap.put("javaType", YidaUtil.getJavaTypeName(def.getComponentName()));
+                columnMap.put("javaType", YidaUtil.getComponentType(def.getComponentName()));
             }
             Object props = def.getProps();
             if (props instanceof LinkedTreeMap) {
-                LinkedTreeMap<String, List<LinkedTreeMap>> propsMap = (LinkedTreeMap) props;
-                List<LinkedTreeMap> dataSource = propsMap.get("dataSource");
+                LinkedTreeMap<String, Object> propsMap = (LinkedTreeMap) props;
+                Object dataSourceObject = propsMap.get("dataSource");
+                List<LinkedTreeMap> dataSource=null;
+                if (dataSourceObject instanceof List){
+                    dataSource = (List<LinkedTreeMap>) dataSourceObject;
+                }
+//                List<LinkedTreeMap> dataSource = null;
+//                try {
+//                    dataSource = propsMap.get("dataSource");
+//                } catch (Exception e) {
+//                    throw new RuntimeException(e);
+//                }
                 if (dataSource != null) {
                     List<Object> value = dataSource.stream().map(d -> d.get("value")).collect(Collectors.toList());
                     String join = Strings.join(value, ',');

@@ -13,13 +13,5 @@ import org.springframework.stereotype.Component;
 @MapperScan("top.mf.ding.mapper")
 //@Component
 public class InitConfig {
-    /**
-     * 使用网卡信息绑定雪花生成器
-     * 防止集群雪花ID重复
-     */
-    @Bean
-    @ConditionalOnMissingBean
-    public IdentifierGenerator idGenerator() {
-        return new DefaultIdentifierGenerator(NetUtil.getLocalhost());
-    }
+
 }

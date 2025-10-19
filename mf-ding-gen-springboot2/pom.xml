@@ -27,7 +27,11 @@
             <artifactId>mf-base</artifactId>
             <version>${mf.version}</version>
         </dependency>
-        
+        <dependency>
+            <groupId>io.github.mufengzz-25</groupId>
+            <artifactId>mf-common-json</artifactId>
+            <version>1.0.0</version>
+        </dependency>
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>

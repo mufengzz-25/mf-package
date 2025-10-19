@@ -1,5 +1,6 @@
 package io.github.mufengzz.yida.util;
 
+import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.date.DateTime;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.StrUtil;
@@ -111,82 +112,34 @@ public class DingdingUtilInFixture {
             if (((JSONObject) dingInstanceValueDto.getFieldData()).size()==0){
                 continue;
             }
+            Object fieldData2 = dingInstanceValueDto.getFieldData();
+            Class<?> javaType = YidaUtil.getComponentClass(componentName);
+            Object o;
+            if (fieldData2 instanceof Collection){
+                Collection fieldDataObject1 = (Collection) fieldDataObject;
+                o = BeanUtil.copyToList(fieldDataObject1, javaType);
+            }else {
+                o = BeanUtil.copyProperties(fieldDataObject, javaType);
+            }
+
             field.setAccessible(true);
-            if (componentName.equals("RadioField")){
-                Map<String,String> fieldData = (Map) fieldDataObject;
-                String s = fieldData.get("value");
-                field.set(t,s);
-                continue;
-            }
-            if (componentName.equals("SelectField")){
-                Map<String,String> fieldData = (Map) fieldDataObject;
-                String s = fieldData.get("value");
-                field.set(t,s);
-                continue;
-            }
-            if (componentName.equals("DateField")){
-                Map<String,Long> fieldData = (Map) fieldDataObject;
-                Long l = fieldData.get("value");
-                Date date = new Date(l);
-                field.set(t,date);
-                continue;
-            }
-            if (componentName.equals("TextField")){
-                Map<String,String> fieldData = (Map) fieldDataObject;
-                String s = fieldData.get("value");
-                field.set(t,s);
-            }
-            if (componentName.equals("EmployeeField")){
-                Map<String,List<Map<String,String>>> fieldData1 = (Map) fieldDataObject;
-                List<Map<String, String>> mapList = fieldData1.get("value");
-                List<DingPerson> collect = mapList.stream().map(d -> {
-                    DingPerson dingPerson = new DingPerson();
-                    dingPerson.setName(d.get("label"));
-                    dingPerson.setUserId(d.get("key"));
-                    return dingPerson;
-                }).collect(Collectors.toList());
-                field.set(t,collect);
-            }
-            if (componentName.equals("CheckboxField")){
-                Map<String,List<String>> fieldData = (Map) fieldDataObject;
-                List<String> strings = fieldData.get("value");
-                field.set(t,strings);
-            }
             if (componentName.equals("TableField")){
 
                 Map<String,Object> fieldDataOb = (Map) fieldDataObject;
-                JSONArray o =(JSONArray) fieldDataOb.get("value");
+                JSONArray o3 =(JSONArray) fieldDataOb.get("value");
                 List<Object> objects = new ArrayList<>();
                 String fieldName = field.getName();
                 Class<?> aClass = subClassNameMap.get(fieldName);
                 Map<String, Field> dingNameWithFieldMap1 = getDingNameWithFieldMap(aClass);
-                for (Object object : o) {
+                for (Object object : o3) {
                     List<DingInstanceValueDto> dingInstanceValueDtos = JSONUtil.toList((JSONArray)object, DingInstanceValueDto.class);
                     Object o1 = setObjectFieldValue(dingInstanceValueDtos, dingNameWithFieldMap1,subClassNameMap, aClass);
                     objects.add(o1);
                 }
                 field.set(t,objects);
+                continue;
             }
-            if (componentName.equals("NumberField")){
-                Map<String,String> fieldData = (Map) fieldDataObject;
-                String s = fieldData.get("value");
-                if (field.getType().equals(Integer.class)) {
-                    field.set(t,Integer.parseInt(s));
-                }
-                if (field.getType().equals(Double.class)) {
-                    field.set(t,Double.parseDouble(s));
-                }
-                if (field.getType().equals(Float.class)) {
-                    field.set(t,Float.parseFloat(s));
-                }
-                if (field.getType().equals(Long.class)) {
-                    field.set(t,Long.parseLong(s));
-                }
-                if (field.getType().equals(String.class)) {
-                    field.set(t,s);
-                }
-            }
-
+            field.set(t,o);
 
 
         }
