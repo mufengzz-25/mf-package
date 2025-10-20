@@ -55,6 +55,7 @@ mf:
   yidasync:
     app-key: dingywok5zun4gjdzl2e
     app-secret: Fwhw_DmhI1SjOe8W8wuHh8Aiwt5fxmDrYvWvioCgAcHJY1l8-jPD0G9uPpJybVvA
+    ding-user-id: 19155
   net-proxy:
     host: 10.228.0.116
     port: 8080

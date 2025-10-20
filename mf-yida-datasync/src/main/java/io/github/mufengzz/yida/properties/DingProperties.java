@@ -17,6 +17,13 @@ public class DingProperties {
      * appSecret
      */
     private String appSecret;
+    /**
+     * 钉钉用户id
+     * <p>
+     * 填写后，可以快速查询数据，全局只用这一个查询用户
+     * </p>
+     */
+    private String dingUserId;
 
 //    /**
 //     * apptoken
@@ -35,7 +42,7 @@ public class DingProperties {
     /**
      * accessToken
      * <p>
-     *     如果填写了accessToken，则不需要填写appKey和appSecret，且优先使用accessToken
+     * 如果填写了accessToken，则不需要填写appKey和appSecret，且优先使用accessToken
      * </p>
      */
     private String accessToken;

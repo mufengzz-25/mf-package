@@ -1,11 +1,14 @@
 package org.example.test;
 
+import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.io.FileUtil;
+import cn.hutool.core.util.StrUtil;
 import cn.hutool.json.JSONUtil;
 import com.aliyun.dingtalkyida_1_0.models.*;
 import com.aliyun.dingtalkyida_2_0.models.GetFormComponentAliasListResponse;
 import com.aliyun.tea.TeaException;
 import com.aliyun.teautil.models.RuntimeOptions;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import io.github.mufengzz.yida.service.DingAccessTokenService;
 import io.github.mufengzz.yida.service.DingClientService;
 import io.github.mufengzz.yida.service.impl.YidaDataSyncServiceImpl;
@@ -18,7 +21,11 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import javax.annotation.Resource;
-import java.util.List;
+import java.lang.reflect.Field;
+import java.util.*;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
+import java.util.stream.Collectors;
 
 @SpringBootTest(classes = ExampleApplication.class)
 @Slf4j
@@ -30,64 +37,38 @@ public class Test1 {
     DingAccessTokenService dingAccessTokenService;
 
 
-
     @Test
-    public void test3(){
+    public void test() throws Exception {
         String appToken = "APP_J6VJ5TUE60FJ68H7B3BE";
         String systemToken = "IT5662C13MEE5E5TFT604B3OHOUU3EDKZDVML5D";
-        String formUuid = "FORM-1C57A4CDB7CE4C0CA1222D2918CF8E88L69U";
-        com.aliyun.dingtalkyida_2_0.Client client = dingClientService.yida2Client();
-
-        com.aliyun.dingtalkyida_2_0.models.GetFormComponentAliasListHeaders getFormComponentAliasListHeaders = new com.aliyun.dingtalkyida_2_0.models.GetFormComponentAliasListHeaders();
-        getFormComponentAliasListHeaders.xAcsDingtalkAccessToken = dingAccessTokenService.getDingAccessToken();
-        com.aliyun.dingtalkyida_2_0.models.GetFormComponentAliasListRequest getFormComponentAliasListRequest = new com.aliyun.dingtalkyida_2_0.models.GetFormComponentAliasListRequest()
-                .setSystemToken("IT5662C13MEE5E5TFT604B3OHOUU3EDKZDVML5D")
-                .setUserId("19155")
-                .setLanguage("zh_CN");
-//                .setVersion(1L);
-        try {
-            GetFormComponentAliasListResponse formComponentAliasList = client.getFormComponentAliasList(appToken, formUuid, getFormComponentAliasListRequest);
-            GetFormComponentAliasListResponse result = client.getFormComponentAliasListWithOptions("APP_J6VJ5TUE60FJ68H7B3BE", "FORM-1C57A4CDB7CE4C0CA1222D2918CF8E88L69U", getFormComponentAliasListRequest, getFormComponentAliasListHeaders, new RuntimeOptions());
-            System.out.println(result);
-        }
-
-         catch (Exception _err) {
-            _err.printStackTrace();
-
-        }
-    }
-    @Test
-
-    public void test2() {
+        String formId = "FORM-1C57A4CDB7CE4C0CA1222D2918CF8E88L69U";
+        fixtureCheckInsert(appToken, systemToken, formId,new Date(0L), AllComponentSimpleDto.class, dingTalkAllData -> {
+            List<AllComponentSimpleDto> dingTalkAllData1 = dingTalkAllData;
+            System.out.println(dingTalkAllData);
 
 
-        com.aliyun.dingtalkyida_1_0.Client client = dingClientService.yidaClient();
-        GetFormComponentDefinitionListHeaders getFormComponentDefinitionListHeaders = new GetFormComponentDefinitionListHeaders();
-        getFormComponentDefinitionListHeaders.xAcsDingtalkAccessToken = dingAccessTokenService.getDingAccessToken();
-        GetFormComponentDefinitionListRequest getFormComponentDefinitionListRequest = new GetFormComponentDefinitionListRequest()
-                .setSystemToken("IT5662C13MEE5E5TFT604B3OHOUU3EDKZDVML5D")
-                .setUserId("19155")
-                .setLanguage("zh_CN");
-        try {
-            GetFormComponentDefinitionListResponse resource = client.getFormComponentDefinitionListWithOptions("APP_J6VJ5TUE60FJ68H7B3BE", "FORM-1C57A4CDB7CE4C0CA1222D2918CF8E88L69U", getFormComponentDefinitionListRequest, getFormComponentDefinitionListHeaders, new RuntimeOptions());
-            System.out.println(resource.body);
-        } catch (TeaException err) {
-            if (!com.aliyun.teautil.Common.empty(err.code) && !com.aliyun.teautil.Common.empty(err.message)) {
-                // err 中含有 code 和 message 属性，可帮助开发定位问题
-            }
-
-        } catch (Exception _err) {
-            TeaException err = new TeaException(_err.getMessage(), _err);
-            if (!com.aliyun.teautil.Common.empty(err.code) && !com.aliyun.teautil.Common.empty(err.message)) {
-                // err 中含有 code 和 message 属性，可帮助开发定位问题
-            }
-
-        }
+        });
     }
 
-    private void getclassInfo(Class clazz) {
-        System.out.println(clazz.getName());
+    public <T> void fixtureCheckInsert(String appToken, String systemToken, String formId,Date startModifyTime, Class<T> classes,
+                                              Consumer<List<T>> consumer) {
+        SearchFormDatasRequest searchFormDatasRequest = dingStandardRequest(appToken, systemToken, formId);
+        SearchFormDatasResponseBody searchFormDatasResponseBody = YidaUtil.quickQueryTableSingle(appToken, systemToken, formId, startModifyTime);
+        Long totalCount = searchFormDatasResponseBody.getTotalCount();
+        int pageSize = 100;
+        int l = (int) (totalCount / pageSize);
+        if (totalCount % pageSize > 0) {
+            l++;
+        }
 
+        for (int i = 1; i <= l; i++) {
+            searchFormDatasRequest.setCurrentPage(i);
+            searchFormDatasRequest.setPageSize(pageSize);
+            SearchFormDatasResponseBody searchFormDatasResponseBody2 = YidaUtil.queryTableData(searchFormDatasRequest);
+
+            List<T> dingTalkAllData = YidaUtil.transformDataToSimpleEntity(searchFormDatasResponseBody2, classes);
+            consumer.accept(dingTalkAllData);
+        }
     }
 
 
