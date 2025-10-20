@@ -125,7 +125,6 @@
         <dependency>
             <groupId>io.github.mufengzz-25</groupId>
             <artifactId>mf-yida-datasync</artifactId>
-            <version>${mf.version}</version>
         </dependency>
     </dependencies>
     

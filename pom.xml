@@ -46,6 +46,11 @@
                 <artifactId>mf-base</artifactId>
                 <version>${mf.version}</version>
             </dependency>
+            <dependency>
+                <groupId>io.github.mufengzz-25</groupId>
+                <artifactId>mf-yida-datasync</artifactId>
+                <version>1.0.1</version>
+            </dependency>
         </dependencies>
 
 
