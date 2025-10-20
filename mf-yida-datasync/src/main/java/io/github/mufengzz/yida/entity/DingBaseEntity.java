@@ -8,8 +8,8 @@ import java.util.Date;
  * Package: com.example.springbase.yidageneratorfile
  * Description:
  *
- * @Author gj
- * @Create 2024/11/23 9:18
+ * @author gj
+ * @since 2024/11/23
  * Version 1.0
  */
 @Data

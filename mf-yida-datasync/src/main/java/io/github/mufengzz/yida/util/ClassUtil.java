@@ -10,8 +10,8 @@ public class ClassUtil {
 
     /**
      * 检查类型是否自有一个属性
-     * @param clazz
-     * @return
+     * @param clazz 要获取字段的类
+     * @return 类中所有字段的列表
      */
     public static boolean isSingleField(Class clazz){
         Field[] declaredFields = clazz.getDeclaredFields();
@@ -20,8 +20,8 @@ public class ClassUtil {
 
     /**
      * 检查字段是否是基础数据类型或者List且泛型为基础数据类型
-     * @param field
-     * @return
+     * @param field 要检查的字段
+     * @return 如果字段有DingFieldName注解则返回true，否则返回false
      */
     public static boolean isBasicTypeOrList(Field field){
         Type fieldType = field.getGenericType();

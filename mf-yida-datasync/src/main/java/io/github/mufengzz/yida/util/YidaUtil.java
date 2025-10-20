@@ -63,8 +63,8 @@ public class YidaUtil implements ApplicationContextAware {
     }
     /**
      * 查询钉钉表单数据
-     * @param searchFormDatasRequest
-     * @return
+     * @param searchFormDatasRequest 查询表单数据的请求对象
+     * @return 返回查询结果的响应对象
      */
     public static SearchFormDatasResponseBody queryTableData(SearchFormDatasRequest searchFormDatasRequest) {
         SearchFormDatasResponseBody data = null;
@@ -124,11 +124,11 @@ public class YidaUtil implements ApplicationContextAware {
 
     /**
      * 快速创建查询表单数据请求
-     * @param appToken
-     * @param systemToken
-     * @param formId
-     * @param modifiedFrom
-     * @return
+     * @param appToken 应用令牌
+     * @param systemToken 系统令牌
+     * @param formId 表单ID
+     * @param modifiedFrom 修改时间起始点
+     * @return 返回查询请求对象
      */
     public static SearchFormDatasRequest quickCreateBaseRequest(String appToken, String systemToken, String formId,Date modifiedFrom) {
         if (StrUtil.isBlank(dingProperties.getDingUserId())){
@@ -184,10 +184,10 @@ public class YidaUtil implements ApplicationContextAware {
 
     /**
      * 为对象的父类赋值
-     * @param object
-     * @param filedName
-     * @param value
-     * @param <T>
+     * @param object 目标对象
+     * @param filedName 字段名称
+     * @param value 要设置的值
+     * @param <T> 对象类型
      */
     @SneakyThrows
     public static <T> void setDingBaseEntity(T object,String filedName,Object value){
@@ -248,13 +248,13 @@ public class YidaUtil implements ApplicationContextAware {
 
     /**
      * 自动分页循环查询数据，并将数据传递给消费者进行处理
-     * @param appToken
-     * @param systemToken
-     * @param formId
-     * @param startModifyTime
-     * @param classes
-     * @param consumer
-     * @param <T>
+     * @param appToken 应用令牌
+     * @param systemToken 系统令牌
+     * @param formId 表单ID
+     * @param startModifyTime 开始修改时间
+     * @param classes 目标类型
+     * @param consumer 数据消费者
+     * @param <T> 数据类型
      */
     public <T> void queryPageData(String appToken, String systemToken, String formId,Date startModifyTime, Class<T> classes,
                                        Consumer<DingPage<T>> consumer) {
