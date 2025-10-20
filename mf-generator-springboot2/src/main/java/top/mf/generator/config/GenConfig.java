@@ -80,9 +80,11 @@ public class GenConfig {
     /**
      * 使用网卡信息绑定雪花生成器
      * 防止集群雪花ID重复
+     * 默认实现，只在没有其他 IdentifierGenerator 时创建
      */
-    @Bean
-    public IdentifierGenerator idGenerator() {
+    @Bean("defaultIdGenerator")
+    @ConditionalOnMissingBean(IdentifierGenerator.class)
+    public IdentifierGenerator defaultIdGenerator() {
         return new DefaultIdentifierGenerator(NetUtil.getLocalhost());
     }
 

@@ -9,7 +9,6 @@ import java.util.List;
  */
 @Data
 public class LocationField {
-    // 空对象，未来可能扩展
     private String address;
     private String region;
     private double latitude;

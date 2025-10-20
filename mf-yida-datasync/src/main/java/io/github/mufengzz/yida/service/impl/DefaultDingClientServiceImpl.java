@@ -27,7 +27,21 @@ public class DefaultDingClientServiceImpl  implements DingClientService {
         }
         return client;
     }
-
+    public  com.aliyun.dingtalkyida_2_0.Client yida2Client() {
+        com.aliyun.teaopenapi.models.Config config = new com.aliyun.teaopenapi.models.Config();
+        config.protocol = "https";
+        config.regionId = "central";
+        if (netProxyService.getHttpsNetProxy()!=null){
+            config.setHttpsProxy(netProxyService.getHttpsNetProxy());
+        }
+        com.aliyun.dingtalkyida_2_0.Client client = null;
+        try {
+            client = new com.aliyun.dingtalkyida_2_0.Client(config);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+        return client;
+    }
     public  com.aliyun.dingtalkyida_1_0.Client yidaClient() {
         Config config = new Config();
         config.protocol = "https";

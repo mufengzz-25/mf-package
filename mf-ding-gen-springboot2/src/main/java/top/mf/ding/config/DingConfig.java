@@ -13,9 +13,9 @@ public class DingConfig {
      * 使用网卡信息绑定雪花生成器
      * 防止集群雪花ID重复
      */
-    @Bean
+    @Bean("defaultIdGenerator")
     @ConditionalOnMissingBean(IdentifierGenerator.class)
-    public IdentifierGenerator idGenerator() {
+    public IdentifierGenerator defaultIdGenerator() {
         return new DefaultIdentifierGenerator(NetUtil.getLocalhost());
     }
 }

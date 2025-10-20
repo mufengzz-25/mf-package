@@ -2,6 +2,7 @@
   * Copyright 2024 bejson.com
   */
 package io.github.mufengzz.yida.entity;
+import cn.hutool.json.JSONObject;
 import lombok.Data;
 
 import java.util.List;
@@ -19,7 +20,7 @@ public class DingInstanceValueDto {
     private String componentName;
     private String dataVersion;
     private String dateType;
-    private Object fieldData;
+    private JSONObject fieldData;
     private boolean fieldDataUpdated;
     private String fieldId;
     private String format;

@@ -18,6 +18,7 @@ import io.github.mufengzz.yida.entity.DingInstanceValueDto;
 import io.github.mufengzz.yida.entity.component.*;
 import io.github.mufengzz.yida.service.DingAccessTokenService;
 import io.github.mufengzz.yida.service.DingClientService;
+import io.github.mufengzz.yida.service.impl.YidaDataSyncServiceImpl;
 import lombok.SneakyThrows;
 import org.springframework.beans.BeansException;
 import org.springframework.boot.ApplicationArguments;
@@ -36,6 +37,7 @@ public class YidaUtil implements ApplicationContextAware {
 //    private static DingAccessTokenService dingAccessTokenService= SpringUtil.getBean("dingAccessTokenService");
     private static DingClientService clientService;
     private static DingAccessTokenService dingAccessTokenService;
+    private static YidaDataSyncServiceImpl yidaDataSyncService;
 
     /**
      * 钉钉数据标准请求体
@@ -389,8 +391,28 @@ public class YidaUtil implements ApplicationContextAware {
         return YidaConstantUtil.COMPONENT_CLASS_MAP.get(componentName);
     }
 
-
-
+/**
+     * 将表单数据转换为原始实体类对象
+     * @param searchFormDatasResponseBody 搜索表单数据响应体
+     * @param classes 实体类Class对象
+     * @param <T> 实体类型
+     * @return 转换后的原始实体对象列表
+     */
+    public static <T> List<T> transformDataToOriginalEntity(SearchFormDatasResponseBody searchFormDatasResponseBody,Class<T> classes){
+        List<T> ts = yidaDataSyncService.transformDataToOriginalEntity(searchFormDatasResponseBody, classes);
+        return ts;
+    }
+    /**
+     * 将表单数据转换为简单实体类对象
+     * @param searchFormDatasResponseBody 搜索表单数据响应体
+     * @param classes 实体类Class对象
+     * @param <T> 实体类型
+     * @return 转换后的简单实体对象列表
+     */
+    public static <T> List<T> transformDataToSimpleEntity(SearchFormDatasResponseBody searchFormDatasResponseBody,Class<T> classes){
+        List<T> ts = yidaDataSyncService.transformDataToSimpleEntity(searchFormDatasResponseBody, classes);
+        return ts;
+    }
 
 
 
@@ -398,6 +420,7 @@ public class YidaUtil implements ApplicationContextAware {
     public void setApplicationContext(ApplicationContext applicationContext) throws BeansException {
         dingAccessTokenService=  applicationContext.getBean(DingAccessTokenService.class);
         clientService=  applicationContext.getBean(DingClientService.class);
+       yidaDataSyncService= applicationContext.getBean(YidaDataSyncServiceImpl.class);
     }
 
 }

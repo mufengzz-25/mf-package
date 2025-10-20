@@ -32,6 +32,9 @@ import top.mf.ding.uitl.DingdingUtil;
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletResponse;
 import java.io.*;
+import java.lang.reflect.Field;
+import java.lang.reflect.ParameterizedType;
+import java.lang.reflect.Type;
 import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -151,7 +154,7 @@ public class DingTemplateExcelServiceImpl implements DingTemplateExcelService {
                 String javaFieldName = mfDingColumn.getJavaFieldName();
                 columnMap.put("javaType", StrUtil.format("List<{}>", StrUtil.upperFirst(javaFieldName)));
             } else {
-                columnMap.put("javaType", YidaUtil.getComponentType(def.getComponentName()));
+                columnMap.put("javaType", mfDingColumn.getSimpleType());
             }
             Object props = def.getProps();
             if (props instanceof LinkedTreeMap) {
@@ -235,6 +238,7 @@ public class DingTemplateExcelServiceImpl implements DingTemplateExcelService {
      *
      * @param tableId
      */
+    @Override
     public void headerExcelAndChildrenAndTableName(Long tableId) {
         MfDingTable mfDingTable = mfDingTableMapper.selectById(tableId);
         String accessToken = dingAccessTokenService.getDingAccessToken();
@@ -251,6 +255,8 @@ public class DingTemplateExcelServiceImpl implements DingTemplateExcelService {
             } else {
                 MfDingColumn currentColumn = currentMap.get(mfDingColumn.getComponentFieldId());
                 mfDingColumn.setComponentCh(currentColumn.getComponentCh());
+                mfDingColumn.setOriginType(currentColumn.getOriginType());
+                mfDingColumn.setSimpleType(currentColumn.getSimpleType());
                 mfDingColumnMapper.updateById(mfDingColumn);
                 currentColumnList.remove(currentColumn);
             }
@@ -264,9 +270,44 @@ public class DingTemplateExcelServiceImpl implements DingTemplateExcelService {
             String children = getFieldDefByUuidResponseBodyResult.getChildren();
             String label = (String) (((Map) getFieldDefByUuidResponseBodyResult.getLabel()).get("zh_CN"));
             String fieldId = getFieldDefByUuidResponseBodyResult.getFieldId();
-//            mainMap.put("组件中文名", label);
-//            mainMap.put("组件属性唯一ID", fieldId);
-//            mainMap.put("java类名", "");
+            String componentName = getFieldDefByUuidResponseBodyResult.getComponentName();
+            Class<?> componentClass = YidaUtil.getComponentClass(componentName);
+            String typeStr=null;
+            if (componentClass == null) {
+                continue;
+            }
+            Field[] declaredFields = componentClass.getDeclaredFields();
+            if (declaredFields.length == 1){
+                Field field = declaredFields[0];
+                Type fieldType = field.getGenericType();
+                Class<?> fieldClass = field.getType();
+                
+                // 检查是否是基础数据类型
+                if (isBasicType(fieldClass)) {
+                    typeStr = fieldClass.getSimpleName();
+                } 
+                // 检查是否是List类型
+                else if (List.class.isAssignableFrom(fieldClass)) {
+                    // 获取泛型参数
+                    if (fieldType instanceof ParameterizedType) {
+                        ParameterizedType parameterizedType = (ParameterizedType) fieldType;
+                        Type[] actualTypeArguments = parameterizedType.getActualTypeArguments();
+                        if (actualTypeArguments.length > 0) {
+                            Type actualType = actualTypeArguments[0];
+                            if (actualType instanceof Class) {
+                                Class<?> genericClass = (Class<?>) actualType;
+                                // 检查泛型是否是基础类型
+                                if (isBasicType(genericClass)) {
+                                    typeStr = "List<" + genericClass.getSimpleName() + ">";
+                                }
+                            }
+                        }
+                    }
+                }
+
+            }else {
+                typeStr = componentName;
+            }
             Number number = identifierGenerator.nextId(this);
             long l = number.longValue();
             MfDingColumn mfDingColumn = new MfDingColumn();
@@ -274,6 +315,8 @@ public class DingTemplateExcelServiceImpl implements DingTemplateExcelService {
             mfDingColumn.setComponentCh(label);
             mfDingColumn.setComponentFieldId(fieldId);
             mfDingColumn.setJavaFieldName("");
+            mfDingColumn.setOriginType(componentName);
+            mfDingColumn.setSimpleType(typeStr);
             mfDingColumn.setTableId(tableId);
             mfDingColumn.setParentId(parentId);
             columnList.add(mfDingColumn);
@@ -284,6 +327,35 @@ public class DingTemplateExcelServiceImpl implements DingTemplateExcelService {
         }
     }
 
+
+    /**
+     * 判断是否是Java基础数据类型
+     * 
+     * @param clazz 类型
+     * @return 是否是基础类型
+     */
+    private boolean isBasicType(Class<?> clazz) {
+        return clazz == String.class
+                || clazz == Integer.class
+                || clazz == int.class
+                || clazz == Long.class
+                || clazz == long.class
+                || clazz == Double.class
+                || clazz == double.class
+                || clazz == Float.class
+                || clazz == float.class
+                || clazz == Boolean.class
+                || clazz == boolean.class
+                || clazz == Byte.class
+                || clazz == byte.class
+                || clazz == Short.class
+                || clazz == short.class
+                || clazz == Character.class
+                || clazz == char.class
+                || clazz == Date.class
+                || clazz == java.sql.Date.class
+                || clazz == java.sql.Timestamp.class;
+    }
 
     @SneakyThrows
     public static GetFieldDefByUuidResponseBody getFormComponentInfo(String accessToken, String appType, String systemToken, String formUuid) {

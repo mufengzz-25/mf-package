@@ -53,6 +53,18 @@ public class MfDingColumnBo extends BaseEntity {
      * 是否选择
      */
     private Boolean hasSelect;
+    /**
+     * 建议类型
+     */
+    private String simpleType;
+
+
+    /**
+     * 原始类型
+     */
+    private String originType;
+
+
 
 
 
