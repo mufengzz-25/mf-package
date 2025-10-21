@@ -62,10 +62,13 @@ mf:
     username: jin.gu
     password: Yyyswallow552*
 springdoc:
-  #  api-docs:
-  # 是否开启接口文档
-  #    enabled: true
-  #这里定义了两个分组，可定义多个，也可以不定义
+  api-docs:
+    # 是否开启接口文档
+    enabled: true
+  # 当配置了 group-configs 时，禁用默认分组的自动创建
+  # 这样就只会有配置文件中定义的分组
+  default-flat-param-object: true
+  #这里定义了分组，可定义多个，也可以不定义
   group-configs:
     - group: 1.系统模块
       packages-to-scan: io.github.mufengzz.doc

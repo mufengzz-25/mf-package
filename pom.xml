@@ -175,6 +175,7 @@
             <id>datasync-only</id>
             <modules>
                 <module>mf-yida-datasync</module>
+                <module>mf-ding-gen-springboot2</module>
             </modules>
         </profile>
 

@@ -1,6 +1,7 @@
 package io.github.mufengzz.doc;
 
 
+import io.github.mufengzz.doc.config.properties.SpringDocProperties;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.Paths;
 import io.swagger.v3.oas.models.info.Info;

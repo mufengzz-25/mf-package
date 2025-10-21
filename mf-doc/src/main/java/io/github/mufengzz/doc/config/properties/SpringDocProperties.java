@@ -7,9 +7,12 @@ import io.swagger.v3.oas.models.info.Contact;
 import io.swagger.v3.oas.models.info.License;
 import io.swagger.v3.oas.models.tags.Tag;
 import lombok.Data;
+import org.springdoc.core.SpringDocConfigProperties;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.NestedConfigurationProperty;
+import org.springframework.stereotype.Component;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -18,6 +21,7 @@ import java.util.List;
  * @author Lion Li
  */
 @Data
+@Component
 @ConfigurationProperties(prefix = "springdoc")
 public class SpringDocProperties {
 
@@ -49,6 +53,16 @@ public class SpringDocProperties {
      */
     @NestedConfigurationProperty
     private Components components = null;
+    /**
+     * 自定义文档接口路径
+     */
+    private String customPath;
+    /**
+     * 接口访问认证信息
+     */
+    private authInfo authInfo;
+
+    private List<SpringDocConfigProperties.GroupConfig> groupConfigs = new ArrayList<>();
 
     /**
      * <p>
@@ -89,6 +103,17 @@ public class SpringDocProperties {
          */
         private String version = null;
 
+    }
+    @Data
+    public static class authInfo{
+        /**
+         * basic认证名
+         */
+        private String name;
+        /**
+         * basic认证密码
+         */
+        private String password;
     }
 
 }
