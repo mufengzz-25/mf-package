@@ -1,9 +1,9 @@
-package com.mf.doc.controller;
+package io.github.mufengzz.doc.controller;
 
 import lombok.Data;
 
 
-import org.springdoc.core.properties.SpringDocConfigProperties;
+import org.springdoc.core.SpringDocConfigProperties;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -25,8 +25,8 @@ public class DocController {
 
         Root root = new Root();
         root.setConfigUrl("/v3/api-docs/swagger-config");
-        root.setOauth2RedirectUrl("http://localhost:8086/swagger-ui/oauth2-redirect.html");
-        Set<SpringDocConfigProperties.GroupConfig> groupConfigs = springDocConfigProperties.getGroupConfigs();
+        root.setOauth2RedirectUrl("http://localhost:9095/swagger-ui/oauth2-redirect.html");
+        List<SpringDocConfigProperties.GroupConfig> groupConfigs = springDocConfigProperties.getGroupConfigs();
         ArrayList<Urls> urlsArrayList = new ArrayList<>();
         for (SpringDocConfigProperties.GroupConfig groupConfig : groupConfigs) {
             Urls urls = new Urls();

@@ -1,4 +1,4 @@
-package com.mf.doc.config.properties;
+package io.github.mufengzz.doc.config.properties;
 
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.ExternalDocumentation;

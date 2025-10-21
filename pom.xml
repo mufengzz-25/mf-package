@@ -196,7 +196,18 @@
                 <module>mf-common</module>
             </modules>
         </profile>
-
+        <profile>
+            <id>doc</id>
+            <modules>
+                <module>mf-doc</module>
+            </modules>
+        </profile>
+        <profile>
+            <id>admin</id>
+            <modules>
+                <module>admin</module>
+            </modules>
+        </profile>
         <!-- 生产环境 - 包含所有已启用模块 -->
         <profile>
             <id>prod</id>
