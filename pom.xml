@@ -8,14 +8,8 @@
     <artifactId>mf-packege-springboot2</artifactId>
     <version>1.0.0</version>
     <packaging>pom</packaging>
-    <modules>
-        <module>mf-yida-datasync</module>
-        <module>admin</module>
-<!--        <module>mf-doc</module>-->
-        <module>mf-ding-gen-springboot2</module>
-<!--        <module>mf-generator-springboot2</module>-->
-        <module>mf-common</module>
-    </modules>
+    
+    <!-- 注意：模块定义已移至 profiles 中，通过 -P 参数选择环境 -->
 
     <properties>
         <mf.version>1.0.0</mf.version>
@@ -159,4 +153,59 @@
 
         </plugins>
     </build>
+
+    <!-- 环境配置 Profiles -->
+    <profiles>
+        <!-- 默认环境 - 包含所有模块 -->
+        <profile>
+            <id>all</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <modules>
+                <module>mf-yida-datasync</module>
+                <module>admin</module>
+                <module>mf-ding-gen-springboot2</module>
+                <module>mf-common</module>
+            </modules>
+        </profile>
+
+        <!-- 只包含 datasync 模块的环境 -->
+        <profile>
+            <id>datasync-only</id>
+            <modules>
+                <module>mf-yida-datasync</module>
+            </modules>
+        </profile>
+
+        <!-- 只包含钉钉代码生成器的环境 -->
+        <profile>
+            <id>ding-gen-only</id>
+            <modules>
+                <module>mf-ding-gen-springboot2</module>
+                <module>mf-common</module>
+            </modules>
+        </profile>
+
+        <!-- 开发环境 - 包含常用模块 -->
+        <profile>
+            <id>dev</id>
+            <modules>
+                <module>mf-yida-datasync</module>
+                <module>mf-ding-gen-springboot2</module>
+                <module>mf-common</module>
+            </modules>
+        </profile>
+
+        <!-- 生产环境 - 包含所有已启用模块 -->
+        <profile>
+            <id>prod</id>
+            <modules>
+                <module>mf-yida-datasync</module>
+                <module>admin</module>
+                <module>mf-ding-gen-springboot2</module>
+                <module>mf-common</module>
+            </modules>
+        </profile>
+    </profiles>
 </project>
