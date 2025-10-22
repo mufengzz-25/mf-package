@@ -12,6 +12,7 @@ import top.mf.ding.domain.vo.MfDingTableVo;
 import top.mf.ding.domain.MfDingTable;
 import top.mf.ding.mapper.MfDingTableMapper;
 import top.mf.ding.service.IMfDingTableService;
+import top.mf.ding.uitl.MybatisUtil;
 import top.mf.ding.uitl.StringUtils;
 import java.util.List;
 import java.util.Map;
@@ -26,12 +27,12 @@ import java.util.Collection;
  * @author Lion Li
  * @date Sun Oct 12 15:17:04 CST 2025
  */
-@RequiredArgsConstructor
+//@RequiredArgsConstructor
 @Service
 public class MfDingTableServiceImpl implements IMfDingTableService {
 
 
-    private final MfDingTableMapper baseMapper;
+    private  MfDingTableMapper baseMapper= MybatisUtil.getMapper(MfDingTableMapper.class);
 
     /**
      * 查询字段信息

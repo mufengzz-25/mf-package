@@ -28,6 +28,7 @@ import top.mf.ding.mapper.MfDingColumnMapper;
 import top.mf.ding.mapper.MfDingTableMapper;
 import top.mf.ding.service.DingTemplateExcelService;
 import top.mf.ding.uitl.DingdingUtil;
+import top.mf.ding.uitl.MybatisUtil;
 
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletResponse;
@@ -47,10 +48,10 @@ import java.util.zip.ZipOutputStream;
 
 @Service
 public class DingTemplateExcelServiceImpl implements DingTemplateExcelService {
-    @Resource
-    MfDingTableMapper mfDingTableMapper;
-    @Resource
-    MfDingColumnMapper mfDingColumnMapper;
+//    @Resource
+    MfDingTableMapper mfDingTableMapper= MybatisUtil.getMapper(MfDingTableMapper.class);
+//    @Resource
+    MfDingColumnMapper mfDingColumnMapper=MybatisUtil.getMapper(MfDingColumnMapper.class);
     @Resource
     IdentifierGenerator identifierGenerator;
     @Resource

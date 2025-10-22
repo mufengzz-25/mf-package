@@ -12,6 +12,7 @@ import top.mf.ding.domain.vo.MfDingColumnVo;
 import top.mf.ding.domain.MfDingColumn;
 import top.mf.ding.mapper.MfDingColumnMapper;
 import top.mf.ding.service.IMfDingColumnService;
+import top.mf.ding.uitl.MybatisUtil;
 import top.mf.ding.uitl.StringUtils;
 import java.util.List;
 import java.util.Map;
@@ -26,12 +27,12 @@ import java.util.Collection;
  * @author Lion Li
  * @date Mon Oct 13 11:13:44 CST 2025
  */
-@RequiredArgsConstructor
+//@RequiredArgsConstructor
 @Service
 public class MfDingColumnServiceImpl implements IMfDingColumnService {
 
 
-    private final MfDingColumnMapper baseMapper;
+    private  MfDingColumnMapper baseMapper= MybatisUtil.getMapper(MfDingColumnMapper.class);
 
     /**
      * 批量更新字段信息
