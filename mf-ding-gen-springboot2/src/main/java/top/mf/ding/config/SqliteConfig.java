@@ -61,11 +61,11 @@ public class SqliteConfig implements CommandLineRunner {
         try (Connection connection = DriverManager.getConnection(jdbcUrl)) {
             log.info("成功连接到SQLite数据库: {}", jdbcUrl);
             
-            if (needInit) {
+
                 // 初始化数据库表结构
                 initDatabase(connection);
                 log.info("数据库初始化完成");
-            }
+
             
             // 验证数据库连接
             if (connection.isValid(5)) {
@@ -82,28 +82,48 @@ public class SqliteConfig implements CommandLineRunner {
      */
     private void initDatabase(Connection connection) throws Exception {
         try (Statement statement = connection.createStatement()) {
-            // 创建示例表（可根据实际需求修改）
-            String createTableSql = "CREATE TABLE IF NOT EXISTS sys_config (\n" +
-                "    id INTEGER PRIMARY KEY AUTOINCREMENT,\n" +
-                "    config_key VARCHAR(100) NOT NULL UNIQUE,\n" +
-                "    config_value TEXT,\n" +
-                "    config_type VARCHAR(50),\n" +
-                "    description VARCHAR(500),\n" +
-                "    create_time DATETIME DEFAULT CURRENT_TIMESTAMP,\n" +
-                "    update_time DATETIME DEFAULT CURRENT_TIMESTAMP\n" +
-                ");\n" +
-                "\n" +
-                "CREATE TABLE IF NOT EXISTS sys_log (\n" +
-                "    id INTEGER PRIMARY KEY AUTOINCREMENT,\n" +
-                "    log_type VARCHAR(50),\n" +
-                "    log_content TEXT,\n" +
-                "    log_level VARCHAR(20),\n" +
-                "    create_time DATETIME DEFAULT CURRENT_TIMESTAMP\n" +
-                ");";
+            // 检查并创建 mf_ding_table 表
+            if (!tableExists(connection, "mf_ding_table")) {
+                log.info("表 mf_ding_table 不存在，开始创建...");
+                String createDingTableSql = "CREATE TABLE mf_ding_table (\n" +
+                    "  id INTEGER NOT NULL PRIMARY KEY,\n" +
+                    "  table_name TEXT,\n" +
+                    "  app_key TEXT,\n" +
+                    "  app_secret TEXT,\n" +
+                    "  app_type TEXT,\n" +
+                    "  system_token TEXT,\n" +
+                    "  formId TEXT,\n" +
+                    "  create_time TEXT,\n" +
+                    "  update_time TEXT,\n" +
+                    "  class_name TEXT\n" +
+                    ");";
+                statement.executeUpdate(createDingTableSql);
+                log.info("表 mf_ding_table 创建成功");
+            } else {
+                log.info("表 mf_ding_table 已存在，跳过创建");
+            }
             
-            // 执行建表语句
-            statement.executeUpdate(createTableSql);
-            log.info("数据库表结构创建成功");
+            // 检查并创建 mf_ding_column 表
+            if (!tableExists(connection, "mf_ding_column")) {
+                log.info("表 mf_ding_column 不存在，开始创建...");
+                String createDingColumnSql = "CREATE TABLE mf_ding_column (\n" +
+                    "  id INTEGER NOT NULL PRIMARY KEY,\n" +
+                    "  component_ch TEXT,\n" +
+                    "  component_field_id BLOB,\n" +
+                    "  java_field_name TEXT,\n" +
+                    "  table_id INTEGER,\n" +
+                    "  parent_id INTEGER,\n" +
+                    "  create_time TEXT,\n" +
+                    "  update_time TEXT,\n" +
+                    "  has_select INTEGER DEFAULT 1,\n" +
+                    "  origin_type TEXT,\n" +
+                    "  simple_type TEXT\n" +
+                    ");";
+                statement.executeUpdate(createDingColumnSql);
+                log.info("表 mf_ding_column 创建成功");
+            } else {
+                log.info("表 mf_ding_column 已存在，跳过创建");
+            }
             
             // 如果配置了额外的初始化SQL，执行它
             if (initSql != null && !initSql.trim().isEmpty()) {
@@ -111,15 +131,18 @@ public class SqliteConfig implements CommandLineRunner {
                 log.info("执行自定义初始化SQL完成");
             }
             
-            // 插入初始数据
-            String insertInitDataSql = "INSERT OR IGNORE INTO sys_config (config_key, config_value, config_type, description)\n" +
-                "VALUES ('db_version', '1.0.0', 'system', '数据库版本号');\n" +
-                "\n" +
-                "INSERT OR IGNORE INTO sys_log (log_type, log_content, log_level)\n" +
-                "VALUES ('SYSTEM', '数据库初始化完成', 'INFO');";
-            
-            statement.executeUpdate(insertInitDataSql);
-            log.info("初始数据插入成功");
+            log.info("数据库表结构初始化完成");
+        }
+    }
+    
+    /**
+     * 检查表是否存在
+     */
+    private boolean tableExists(Connection connection, String tableName) throws Exception {
+        String query = "SELECT name FROM sqlite_master WHERE type='table' AND name='" + tableName + "';";
+        try (Statement statement = connection.createStatement();
+             java.sql.ResultSet resultSet = statement.executeQuery(query)) {
+            return resultSet.next();
         }
     }
 }

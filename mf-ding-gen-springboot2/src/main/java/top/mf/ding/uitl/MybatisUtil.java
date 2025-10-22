@@ -29,7 +29,7 @@ public class MybatisUtil {
             if (sqlSessionFactory != null) {
                 return sqlSessionFactory.openSession(true);
             }
-            DataSource dataSource = createH2DataSource();
+            DataSource dataSource = createSqliteDataSource();
             // 3) 基于 MyBatis-Plus 构建 SqlSessionFactory，并注册 Mapper 接口
             sqlSessionFactory = buildSqlSessionFactory(dataSource);
         }
@@ -56,18 +56,20 @@ public class MybatisUtil {
     }
 
     /**
-     * 创建 H2 内存数据库的数据源（使用 HikariCP 连接池）。
-     * 这里的所有配置均写在代码中，满足“数据源配置写到代码里”的要求。
+     * 创建 SQLite 数据库的数据源（使用 HikariCP 连接池）。
+     * 这里的所有配置均写在代码中，满足"数据源配置写到代码里"的要求。
      */
-    private static DataSource createH2DataSource() {
+    private static DataSource createSqliteDataSource() {
         HikariConfig config = new HikariConfig();
-        // MODE=MySQL 让 H2 在 SQL 语法上更接近 MySQL；DB_CLOSE_DELAY=-1 保持内存库会话期间不关闭
-        // DATABASE_TO_UPPER=false 避免自动转大写，便于与实体/表名映射
-        config.setJdbcUrl("jdbc:mysql://localhost:3306/gen_test?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8&autoReconnect=true&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true");
-        config.setUsername("root");
-        config.setPassword("root");
-        config.setDriverClassName("com.mysql.cj.jdbc.Driver");
+        // SQLite 数据库文件路径
+        config.setJdbcUrl("jdbc:sqlite:./mf-db/database.db");
+        // SQLite 不需要用户名和密码
+        config.setDriverClassName("org.sqlite.JDBC");
         config.setMaximumPoolSize(5);
+        // SQLite 特定配置：避免连接池相关的一些问题
+        config.setConnectionTestQuery("SELECT 1");
+        config.setMaxLifetime(60000); // 60秒
+        config.setIdleTimeout(45000);  // 45秒
         return new HikariDataSource(config);
     }
 
