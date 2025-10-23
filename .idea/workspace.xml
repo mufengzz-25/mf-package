@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="8147dc20-6d14-49c9-b0e9-938aba3eff0e" name="更改" comment="添加宜搭相关所有模块">
+      <change beforePath="$PROJECT_DIR$/admin/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/admin/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/admin/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/admin/src/main/resources/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mf-ding-gen-springboot2/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mf-ding-gen-springboot2/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mf-ding-gen-springboot2/src/main/java/top/mf/ding/config/DingConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/mf-ding-gen-springboot2/src/main/java/top/mf/ding/config/DingConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mf-ding-gen-springboot2/src/main/java/top/mf/ding/config/InitConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/mf-ding-gen-springboot2/src/main/java/top/mf/ding/config/InitConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mf-ding-gen-springboot2/src/main/java/top/mf/ding/config/SqliteConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/mf-ding-gen-springboot2/src/main/java/top/mf/ding/config/SqliteConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mf-ding-gen-springboot2/src/main/java/top/mf/ding/uitl/MybatisUtil.java" beforeDir="false" afterPath="$PROJECT_DIR$/mf-ding-gen-springboot2/src/main/java/top/mf/ding/uitl/MybatisUtil.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mf-yida-all/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mf-yida-all/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mf-yida-datasync/src/main/java/io/github/mufengzz/yida/config/InitConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/mf-yida-datasync/src/main/java/io/github/mufengzz/yida/config/InitConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mf-yida-ui/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mf-yida-ui/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mf-yida-ui/src/main/java/io/github/mufengzz/Main.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
+  </component>
+  <component name="MavenImportPreferences">
+    <option name="enabledProfiles">
+      <list>
+        <option value="admin" />
+        <option value="datasync-only" />
+      </list>
+    </option>
+    <option name="disabledProfiles">
+      <list>
+        <option value="all" />
+      </list>
+    </option>
+  </component>
+  <component name="MavenRunner">
+    <option name="skipTests" value="true" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7
+}</component>
+  <component name="ProjectId" id="34OtqfoN05ILrvF6YxbSCBBd7dt" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Maven.mf-packege-springboot2 [clean].executor": "Run",
+    "Maven.mf-packege-springboot2 [compile].executor": "Run",
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "Spring Boot.ExampleApplication.executor": "Debug",
+    "git-widget-placeholder": "钉钉代码生成器新版",
+    "jdk.selected.JAVA_MODULE": "1.8",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "D:/code/testCode/mf-packege-springboot2/mf-packege-springboot2/mf-yida-ui/src/main/resources/static",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "模块",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\code\testCode\mf-packege-springboot2\mf-packege-springboot2\mf-yida-ui\src\main\resources\static" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="ExampleApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="admin" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="org.example.ExampleApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="应用程序级" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="默认任务">
+      <changelist id="8147dc20-6d14-49c9-b0e9-938aba3eff0e" name="更改" comment="" />
+      <created>1761096640434</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1761096640434</updated>
+      <workItem from="1761096641686" duration="327000" />
+      <workItem from="1761096980404" duration="8311000" />
+      <workItem from="1761116091343" duration="6242000" />
+    </task>
+    <task id="LOCAL-00001" summary="创建sqlite库">
+      <option name="closed" value="true" />
+      <created>1761099210882</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1761099210882</updated>
+    </task>
+    <task id="LOCAL-00002" summary="切换数据源到sqlite">
+      <option name="closed" value="true" />
+      <created>1761102474651</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1761102474651</updated>
+    </task>
+    <task id="LOCAL-00003" summary="添加宜搭相关所有模块">
+      <option name="closed" value="true" />
+      <created>1761203410482</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1761203410482</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="创建sqlite库" />
+    <MESSAGE value="切换数据源到sqlite" />
+    <MESSAGE value="添加宜搭相关所有模块" />
+    <option name="LAST_COMMIT_MESSAGE" value="添加宜搭相关所有模块" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/mf-ding-gen-springboot2/src/main/java/top/mf/ding/service/impl/DingTemplateExcelServiceImpl.java</url>
+          <line>243</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>

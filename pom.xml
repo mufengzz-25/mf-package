@@ -10,7 +10,6 @@
     <packaging>pom</packaging>
     <modules>
 
-        <module>mf-yida-ui</module>
     </modules>
 
     <!-- 注意：模块定义已移至 profiles 中，通过 -P 参数选择环境 -->
@@ -181,6 +180,7 @@
                 <module>mf-yida-datasync</module>
                 <module>mf-ding-gen-springboot2</module>
                 <module>mf-yida-all</module>
+                <module>mf-yida-ui</module>
             </modules>
         </profile>
 
@@ -222,6 +222,7 @@
                 <module>admin</module>
                 <module>mf-ding-gen-springboot2</module>
                 <module>mf-common</module>
+
             </modules>
         </profile>
     </profiles>

@@ -49,6 +49,11 @@
             <artifactId>mf-ding-gen-springboot2</artifactId>
             <version>1.0.0</version>
         </dependency>
+        <dependency>
+            <groupId>io.github.mufengzz-25</groupId>
+            <artifactId>mf-yida-all</artifactId>
+            <version>1.0.0</version>
+        </dependency>
 <!--        <dependency>-->
 <!--            <groupId>io.github.mufengzz-25</groupId>-->
 <!--            <artifactId>mf-doc</artifactId>-->
