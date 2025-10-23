@@ -262,7 +262,9 @@ public class DingTemplateExcelServiceImpl implements DingTemplateExcelService {
                 currentColumnList.remove(currentColumn);
             }
         }
-        mfDingColumnMapper.insertBatch(currentColumnList);
+        for (MfDingColumn mfDingColumn : currentColumnList) {
+            mfDingColumnMapper.insert(mfDingColumn);
+        }
     }
 
     private void test(List<GetFieldDefByUuidResponseBody.GetFieldDefByUuidResponseBodyResult> result, List<MfDingColumn> columnList, Long tableId, Long parentId) {
@@ -273,7 +275,7 @@ public class DingTemplateExcelServiceImpl implements DingTemplateExcelService {
             String fieldId = getFieldDefByUuidResponseBodyResult.getFieldId();
             String componentName = getFieldDefByUuidResponseBodyResult.getComponentName();
             Class<?> componentClass = YidaUtil.getComponentClass(componentName);
-            String typeStr=null;
+            String typeStr=componentName;
             if (componentClass == null) {
                 continue;
             }
@@ -306,8 +308,6 @@ public class DingTemplateExcelServiceImpl implements DingTemplateExcelService {
                     }
                 }
 
-            }else {
-                typeStr = componentName;
             }
             Number number = identifierGenerator.nextId(this);
             long l = number.longValue();

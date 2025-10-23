@@ -3,12 +3,6 @@ CREATE TABLE `${tableName}`  (
 #foreach($column in $columns)
     `${column.sqlFieldName}` ${column.sqlType}  COMMENT '${column.comment}',
 #end
-`create_dept` bigint NULL DEFAULT NULL COMMENT '创建部门',
-`create_by` bigint NULL DEFAULT NULL COMMENT '创建者',
-`create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
-`update_by` bigint NULL DEFAULT NULL COMMENT '更新者',
-`update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
-`remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '备注',
 `form_instance_id` varchar(255) NULL DEFAULT NULL COMMENT '钉钉实例ID',
 `ding_creator_user_id` varchar(255) NULL DEFAULT NULL COMMENT '创建者',
 `ding_created_time` datetime NULL DEFAULT NULL COMMENT '钉钉数据创建时间',
@@ -19,14 +13,10 @@ CREATE TABLE `${tableName}`  (
 #foreach($child in $children)
 CREATE TABLE `${child.tableName}_sub_form`  (
 `id` bigint  PRIMARY KEY COMMENT 'ID',
-`parent_id` bigint  COMMENT '父表ID`
+
     #foreach($column in $child.columns)
     `${column.sqlFieldName}` ${column.sqlType}  COMMENT '${column.comment}',
        #end
-`create_dept` bigint NULL DEFAULT NULL COMMENT '创建部门',
-`create_by` bigint NULL DEFAULT NULL COMMENT '创建者',
-`create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
-`update_by` bigint NULL DEFAULT NULL COMMENT '更新者',
-`update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
-`remark` varchar(500)  COMMENT '备注') ENGINE = InnoDB  CHARACTER SET = utf8mb4 ;
+`parent_id` bigint  COMMENT '父表ID`
+) ENGINE = InnoDB  CHARACTER SET = utf8mb4 ;
 #end

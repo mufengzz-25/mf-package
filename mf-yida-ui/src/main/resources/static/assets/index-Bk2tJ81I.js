@@ -1,0 +1,1 @@
+import{d as r,V as n,Y as c,G as p,z as u}from"./index-_NTxwTMe.js";const l=r({__name:"index",setup(_){const e=n(),t=c(),{params:o,query:s}=e,{path:a}=o;return t.replace({path:"/"+a,query:s}),(m,d)=>(u(),p("div"))}});export{l as default};
