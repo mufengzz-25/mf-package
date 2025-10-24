@@ -10,7 +10,7 @@
     </parent>
     <packaging>pom</packaging>
     <artifactId>ding-data-parent</artifactId>
-
+<name>ding-data-parent</name>
     <properties>
         <maven.compiler.source>8</maven.compiler.source>
         <maven.compiler.target>8</maven.compiler.target>

@@ -11,7 +11,7 @@
 
     <artifactId>mf-yida-ui</artifactId>
     <version>1.0.0</version>
-
+<name>mf-yida-ui</name>
     <properties>
         <maven.compiler.source>8</maven.compiler.source>
         <maven.compiler.target>8</maven.compiler.target>

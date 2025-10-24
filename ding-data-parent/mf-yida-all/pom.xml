@@ -12,7 +12,7 @@
 
     <artifactId>mf-yida-all</artifactId>
     <version>1.0.0</version>
-
+<name>mf-yida-all</name>
     <properties>
         <maven.compiler.source>8</maven.compiler.source>
         <maven.compiler.target>8</maven.compiler.target>

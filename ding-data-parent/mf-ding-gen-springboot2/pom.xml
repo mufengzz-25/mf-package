@@ -9,10 +9,10 @@
         <artifactId>ding-data-parent</artifactId>
         <version>1.0.0</version>
     </parent>
-
+<name>mf-ding-gen-springboot2</name>
     <artifactId>mf-ding-gen-springboot2</artifactId>
     <packaging>jar</packaging>
-    <name>mf-ding-gen-springboot2</name>
+
     <description>钉钉表单代码生成器</description>
     <url>https://github.com/yourusername/gen-package</url>
     
